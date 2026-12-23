@@ -98,7 +98,7 @@
           {
             "name": "estimated",
             "type": "boolean",
-            "description": "true where the source had no newspaper count and filled in the value by regression or, for China in 1997 to 1999, by rescaling another index. Marked yellow in the source file."
+            "description": "true where the source had no newspaper count and filled in the value by regression or, for China in 1997 to 1999, by rescaling another index (according to the source). Taken from the yellow cells in the source file; a few single months the source filled in, such as Russia's January 1997 and January 1999, are not marked there."
           }
         ]
       }

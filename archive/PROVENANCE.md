@@ -17,3 +17,7 @@ The `Mainland China` column equals `China` from January 2000, so it is not repea
 ## Cross-check
 
 The country columns were compared with the source's own country files on 23 December 2026. All common months match within 0.5 for the US, Canada, India, Russia, Australia, Japan, Singapore, Germany, France, Italy and the UK (European file). Two countries have a different series on their own pages: the UK's 11-newspaper index (record also July 2016, at 558) and Spain's older two-newspaper index in the European file (record April 2025, at 529, against May 2020 in the series used here).
+
+## Ireland's author
+
+The workbook's note credits Ireland to Zalla. The figures are Jonathan Rice's: all 492 counted months (January 1985 to December 2025) match his file `media/Ireland_Policy_Uncertainty_Data_Rice.xlsx` within rounding, while Zalla's file differs in nearly every month and ends in April 2023. Cite Rice (2023), "Economic Policy Uncertainty in Small Open Economies: A Case Study of Ireland", Economic and Social Review 54(4).
