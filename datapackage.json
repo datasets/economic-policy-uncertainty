@@ -1,0 +1,581 @@
+{
+  "name": "economic-policy-uncertainty",
+  "title": "Economic Policy Uncertainty Index by Country and World",
+  "description": "Economic policy uncertainty worldwide hit 621 in April 2025, about six times its average before 2016 and the highest since the index began in 1997. This is the monthly newspaper-based index for the world and 20 countries, with some going back to 1985.",
+  "keywords": [
+    "economic policy uncertainty index",
+    "EPU index by country",
+    "global economic policy uncertainty",
+    "GEPU index data",
+    "policy uncertainty US monthly",
+    "UK economic uncertainty index Brexit",
+    "tariff uncertainty 2025",
+    "Baker Bloom Davis"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://www.policyuncertainty.com/all_country_data.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Economic Policy Uncertainty (Scott Baker, Nick Bloom and Steven Davis), All Country Monthly Data",
+      "path": "https://www.policyuncertainty.com/all_country_data.html"
+    },
+    {
+      "title": "All_Country_Data.xlsx",
+      "path": "https://www.policyuncertainty.com/media/All_Country_Data.xlsx"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "countries": {
+          "key": [
+            "country",
+            "month"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0.01,
+          "minRows": 8000
+        },
+        "global": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0
+        },
+        "china-scmp": {
+          "key": "month",
+          "dateField": "month"
+        },
+        "country-records": {
+          "key": "country",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "countries",
+      "path": "data/countries.csv",
+      "title": "Economic Policy Uncertainty index by country, every month since 1985",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "Month, written as its first day."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166 three-letter country code."
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "description": "The country's index for the month. Each is scaled to its own average of about 100 over an earlier period set by its authors, so compare a country only with its own past."
+          },
+          {
+            "name": "estimated",
+            "type": "boolean",
+            "description": "true where the source had no newspaper count and filled in the value by regression or, for China in 1997 to 1999, by rescaling another index. Marked yellow in the source file."
+          }
+        ]
+      }
+    },
+    {
+      "name": "global",
+      "path": "data/global.csv",
+      "title": "Global Economic Policy Uncertainty index, every month since 1997",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "Month, written as its first day."
+          },
+          {
+            "name": "index_current_prices",
+            "type": "number",
+            "description": "Average of 18 national indices, weighted by GDP at current prices and market exchange rates. The usual headline version."
+          },
+          {
+            "name": "index_ppp",
+            "type": "number",
+            "description": "The same average, weighted by GDP adjusted for purchasing power (PPP)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "country-records",
+      "path": "data/country-records.csv",
+      "title": "Record month for each country's index",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166 three-letter country code."
+          },
+          {
+            "name": "own_newspapers",
+            "type": "boolean",
+            "description": "true where the index is built from the country's own newspapers. false for Singapore, whose index is a trade-weighted average of other countries' indices."
+          },
+          {
+            "name": "first_month",
+            "type": "date",
+            "description": "First month with a newspaper count (estimated months are left out of this table)."
+          },
+          {
+            "name": "last_month",
+            "type": "date",
+            "description": "Latest month with a newspaper count."
+          },
+          {
+            "name": "record_month",
+            "type": "date",
+            "description": "Month with the highest index, among counted months. Worked out by DataHub."
+          },
+          {
+            "name": "record_index",
+            "type": "number",
+            "description": "Index in the record month."
+          },
+          {
+            "name": "average_index",
+            "type": "number",
+            "description": "Average index over all counted months. Worked out by DataHub."
+          },
+          {
+            "name": "last_index",
+            "type": "number",
+            "description": "Index in the latest counted month."
+          }
+        ]
+      }
+    },
+    {
+      "name": "china-scmp",
+      "path": "data/china-scmp.csv",
+      "title": "A second index for China, from the South China Morning Post, 1995 to January 2026",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "Month, written as its first day."
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "description": "Index built from one Hong Kong newspaper, the South China Morning Post. Not comparable with the China series in countries.csv, which uses mainland newspapers."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "global-index",
+      "title": "Global economic policy uncertainty hit 621 in April 2025, the highest since the index began in 1997",
+      "description": "Monthly global index, weighted by GDP at current prices. It counts newspaper articles that mention uncertainty about economic policy. Dashed lines mark dates, not causes.",
+      "resources": [
+        "global"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toDate(datum.month)",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.index_current_prices)",
+            "as": "v"
+          },
+          {
+            "calculate": "utcFormat(toDate(datum.month), '%Y-%m')",
+            "as": "ym"
+          },
+          {
+            "calculate": "utcFormat(toDate(datum.month), '%B %Y')",
+            "as": "label"
+          },
+          {
+            "calculate": "datum.ym == '2001-09' ? '9/11 attacks' : datum.ym == '2008-09' ? 'Lehman collapse' : datum.ym == '2016-06' ? 'Brexit vote' : datum.ym == '2020-03' ? 'Covid pandemic' : datum.ym == '2025-04' ? 'US tariffs' : ''",
+            "as": "event"
+          },
+          {
+            "calculate": "datum.ym == '2016-06' ? 655 : 695",
+            "as": "ty"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.event != ''"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                3,
+                4
+              ],
+              "color": "#8b929d",
+              "opacity": 0.8
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "tickCount": 8,
+                  "grid": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.event != ''"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -4,
+              "fontSize": 11,
+              "color": "#5b626d"
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "tickCount": 8,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "ty",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "event"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 1.6
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "tickCount": 8,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    710
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Index (1997 to 2015 average = about 100)",
+                  "tickCount": 7
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "label",
+                  "title": "Month"
+                },
+                {
+                  "field": "v",
+                  "title": "Index",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.ym == '2025-04'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "dy": 4,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "temporal",
+                "scale": {
+                  "type": "utc"
+                },
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "tickCount": 8,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    710
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Index (1997 to 2015 average = about 100)",
+                  "tickCount": 7
+                }
+              },
+              "text": {
+                "value": "April 2025: 621"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "record-months",
+      "title": "Six of 18 countries hit their record in the same month, April 2025",
+      "description": "The month each country's own index was highest. Records count only months with newspaper data. Chile is left out because its counts stop in 2024, and Singapore because its index is an average of other countries'.",
+      "resources": [
+        "country-records"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 21
+        },
+        "transform": [
+          {
+            "filter": "toString(datum.own_newspapers) == 'true' && toDate(datum.last_month) >= toDate('2025-04-01')"
+          },
+          {
+            "calculate": "toDate(datum.record_month)",
+            "as": "t"
+          },
+          {
+            "calculate": "utcFormat(toDate(datum.record_month), '%B %Y')",
+            "as": "label"
+          },
+          {
+            "calculate": "utcFormat(toDate(datum.first_month), '%B %Y')",
+            "as": "since"
+          },
+          {
+            "calculate": "utcFormat(toDate(datum.record_month), '%Y-%m') == '2025-04' ? 'April 2025' : 'Other months'",
+            "as": "group"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "sort": {
+              "field": "t",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "labelFontSize": 12,
+              "grid": false,
+              "ticks": false,
+              "domain": false
+            }
+          },
+          "x": {
+            "field": "t",
+            "type": "temporal",
+            "scale": {
+              "type": "utc",
+              "domain": [
+                {
+                  "year": 1997,
+                  "month": 1,
+                  "date": 1,
+                  "utc": true
+                },
+                {
+                  "year": 2027,
+                  "month": 1,
+                  "date": 1,
+                  "utc": true
+                }
+              ]
+            },
+            "axis": {
+              "title": "Month of the country's highest index",
+              "format": "%Y",
+              "tickCount": 8,
+              "gridColor": "#eceef1"
+            }
+          },
+          "color": {
+            "field": "group",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "April 2025",
+                "Other months"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "circle",
+              "size": 95,
+              "opacity": 1
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "country",
+                  "title": "Country"
+                },
+                {
+                  "field": "label",
+                  "title": "Record month"
+                },
+                {
+                  "field": "since",
+                  "title": "Counted since"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.t) > 2005"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -10,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.t) <= 2005"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 10,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
