@@ -1,4 +1,4 @@
-The global index of economic policy uncertainty hit 621 in April 2025, about six times its average before 2016 and the highest since it began in 1997. The previous high was 411, in May 2020. This dataset has the monthly index for the world and 20 countries, with the United States, Canada and Ireland going back to 1985. It is built by counting newspaper articles that mention the economy, policy and uncertainty together.
+The global index of economic policy uncertainty hit 621 in April 2025, about six times its average before 2016 and the highest since it began in 1997. The previous high was 411, in May 2020. This dataset has the monthly index for the world and 20 countries, with the United States, Canada and Ireland going back to 1985. It counts newspaper articles that mention the economy, policy and uncertainty together.
 
 ## What stands out
 
@@ -10,18 +10,18 @@ The global index of economic policy uncertainty hit 621 in April 2025, about six
 ## Data
 
 - `data/countries.csv`: one row per country and month, with the index and whether it was estimated.
-- `data/global.csv`: the world index since 1997, in two versions. One weights countries by GDP at current prices, the other by GDP adjusted for purchasing power (PPP). Figures here use current prices; the PPP version also peaked in April 2025, at 576.
+- `data/global.csv`: the world index since 1997, in two versions. One weights countries by GDP at current prices (used here), the other by GDP adjusted for purchasing power (PPP), which also peaked in April 2025, at 576.
 - `data/country-records.csv`: each country's record month, average and latest index.
 - `data/china-scmp.csv`: a second index for China, from the South China Morning Post. It stops in January 2026.
 
 ## Caveats
 
-- **Never compare levels between countries.** Each index is scaled to its own past, so Germany at 899 and Japan at 107 does not make Germany more uncertain. Compare a country only with itself.
+- **Never compare levels between countries.** Each index is scaled to its own past, so Germany at 899 and Japan at 107 says nothing about which is more uncertain.
 - **It measures talk in newspapers**, not uncertainty itself.
 - **Some months are estimates**, marked `estimated`. Counts stop in July 2024 for Chile, December 2025 for Ireland, January 2026 for Pakistan, July 2026 for South Korea and September 2026 for Russia. Record months leave estimates out.
 - **Another choice of newspapers can move the record.** China's is November 2020 in the mainland papers used here but April 2025 in the South China Morning Post.
 - **Singapore has no newspaper count.** Its index is a trade-weighted average of 17 other countries.
-- **The world index covers 18 countries**, about three quarters of world output. Sweden is in it but not in the country file; Mexico, Pakistan and Singapore are not in it.
+- **The world index covers 18 countries**, about three quarters of world output. Sweden is in it but not in the country file.
 - **The latest two months are often revised.**
 
 ## Source and licence
@@ -32,4 +32,4 @@ Other teams made some series, so credit them too: Chile (Cerda, Silva and Valent
 
 ## Upkeep
 
-Updated monthly. The source adds each month around the 10th of the next one, and a job checks twice a month. Figures on this page are from the file of 10 December 2026.
+Updated monthly. A job checks the source twice a month. Figures here are from the file of 10 December 2026.
